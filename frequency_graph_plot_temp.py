@@ -25,7 +25,7 @@ fuel_translation = {"Etanol": "Ethanol", "Gasolina": "Gasoline"}
 nozzle_translation = {"Divergente": "Divergent", "Convergente": "Convergent"}
 
 # Define which fuels to plot
-fuels_to_plot = ["Ethanol", "Water"]  # Modify this list to include/exclude fuels
+fuels_to_plot = ["Ethanol", "Gasoline"]  # Modify this list to include/exclude fuels
 
 def plot_from_xlsx(file_path):
     # Read Excel file
@@ -39,8 +39,8 @@ def plot_from_xlsx(file_path):
     df = df[df['Nozzle'] == "Divergent"]
     
     # Compute global min and max for 'Ratio' and add a margin
-    y_min = 0.5  # or use df["Ratio"].min() - 0.02
-    y_max = 0.9  # or use df["Ratio"].max() + 0.02
+    y_min = 0.4  # or use df["Ratio"].min() - 0.02
+    y_max = 0.7  # or use df["Ratio"].max() + 0.02
 
     # Generate the legend entry
     df["Legend"] = df["Fluid"] + " " + df["Nozzle"] + " " + df["Temperature [ºC]"].astype(str)
